@@ -1212,7 +1212,37 @@ function getJson(q) {
   if (window.API_JSONP) return viaJsonp();
   return viaFetch().catch(function () { window.API_JSONP = true; return viaJsonp(); });
 }
+/* ponte: um iframe invisível do Apps Script que fica aberto e responde rápido (google.script.run); se não abrir, cai no HTTPS */
+var PONTE = { win: null, pronta: false, falhou: false, fila: [], cb: {}, n: 0 };
+function iniciarPonte() {
+  if (!window.API_URL || PONTE.iframe || (typeof google !== 'undefined' && google.script)) return;
+  window.addEventListener('message', function (ev) {
+    var m = ev.data; if (!m || m.psPonte !== 1) return;
+    if (m.pronta) { PONTE.win = ev.source; PONTE.pronta = true; window.API_OK = true; PONTE.fila.splice(0).forEach(function (f) { f(); }); return; }
+    var c = PONTE.cb[m.id]; if (!c) return; delete PONTE.cb[m.id];
+    if (m.ok) c[0](m.r); else c[1](new Error(m.e));
+  });
+  var f = document.createElement('iframe'); f.title = 'ponte'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+  f.style.cssText = 'position:fixed;width:1px;height:1px;border:0;opacity:0;pointer-events:none;left:-20px;top:-20px';
+  f.src = urlApi('ponte=1'); document.body.appendChild(f); PONTE.iframe = f;
+  setTimeout(function () { if (!PONTE.pronta) { PONTE.falhou = true; PONTE.fila.splice(0).forEach(function (g) { g(); }); } }, 15000);
+}
 function chamarRemoto(nome, token, args) {
+  iniciarPonte();
+  return new Promise(function (ok) { if (PONTE.pronta || PONTE.falhou) ok(); else PONTE.fila.push(ok); }).then(function () {
+    if (PONTE.pronta) return new Promise(function (res, rej) {
+      var id = ++PONTE.n; PONTE.cb[id] = [res, rej];
+      setTimeout(function () { if (PONTE.cb[id]) { delete PONTE.cb[id]; rej(new Error('O servidor do PS demorou para responder. Tente de novo.')); } }, 240000);
+      PONTE.win.postMessage({ psPonte: 1, id: id, nome: nome, token: token || '', args: args }, '*');
+    });
+    return chamarHttp(nome, token, args).then(function (r) { window.API_OK = true; return r; }, function (e) {
+      if (!window.API_OK && window.API_FALLBACK && /conexão|demorou|Failed|JSON|Load/i.test(e.message || '')) location.replace(window.API_FALLBACK);
+      throw e;
+    });
+  });
+}
+function chamarHttp(nome, token, args) {
+
   var a = JSON.stringify(args), base = 'api=' + encodeURIComponent(nome) + '&t=' + encodeURIComponent(token || '');
   var fecha = function (x) { if (!x || !x.ok) throw new Error((x && x.e) || 'Erro no servidor.'); return x.r; };
   if (a.length < 1500) return getJson(base + '&args=' + encodeURIComponent(a)).then(fecha);
@@ -2160,7 +2190,9 @@ function ehCelular() { return /iPhone|iPad|iPod|Android/i.test(navigator.userAge
 function ehIos() { return /iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
 function passosInstalar() {
   var ios = ehIos(), and = /Android/i.test(navigator.userAgent || '');
-  var pi = '<ol><li>Abra <b>' + SITE_APP.replace('https://', '') + '</b> no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> (quadrado com a seta para cima).</li><li>Toque em <b>Adicionar à Tela de Início</b> → <b>Adicionar</b>. O ícone do PF aparece na tela.</li></ol>';
+  var fora = !/github\.io/.test(location.host), ua = navigator.userAgent || '', outroApp = /CriOS|FxiOS|EdgiOS|GSA\/|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(ua);
+  var pi = (fora || outroApp ? '<p class="so" style="color:#8A5A00">' + (fora ? 'Você abriu pelo link do Google: instalado assim, o ícone fica o do Google. ' : 'Você abriu dentro de outro app: só o Safari instala com o ícone do PF. ') + 'Copie o link abaixo e abra no <b>Safari</b>.</p>' : '') +
+    '<ol><li>Abra <b>' + SITE_APP.replace('https://', '') + '</b> no <b>Safari</b> (se veio do Gmail ou do WhatsApp, toque em “Abrir no Safari”).</li><li>Toque em <b>⋯</b> na barra de baixo e depois em <b>Compartilhar</b> (no iOS mais antigo, o botão Compartilhar já está na barra).</li><li>Role a lista, toque em <b>Adicionar à Tela de Início</b>, deixe <b>Abrir como App Web</b> ligado e toque em <b>Adicionar</b>. O ícone preto do PF aparece na tela.</li><li>Abra sempre pelo ícone. Na primeira vez, entre com o seu e-mail e a senha do app.</li></ol>';
   var pa = '<ol><li>Abra <b>' + SITE_APP.replace('https://', '') + '</b> no <b>Chrome</b>.</li><li>Toque em <b>⋮</b> (canto de cima).</li><li>Toque em <b>Adicionar à tela inicial</b> (ou “Instalar app”) → <b>Adicionar</b>.</li></ol>';
   return (ios ? pi : and ? pa : '<p class="so"><b>iPhone</b></p>' + pi + '<p class="so"><b>Android</b></p>' + pa) +
     '<button class="btn ghost sm" onclick="copiar(SITE_APP);this.textContent=\'Link copiado ✓\'">Copiar o link do app</button>';
@@ -2477,10 +2509,7 @@ function confirmarApp() {
 }
 function sairApp() { try { localStorage.removeItem('ps_dados'); } catch (e) { } srv('sair', [], function () { guardarToken(''); location.reload(); }); }
 function iniciar() {
-  if (window.API_URL && window.API_FALLBACK && !(typeof google !== 'undefined' && google.script)) {
-    var t0 = setTimeout(function () { if (!window.API_OK) location.replace(window.API_FALLBACK); }, 25000);
-    getJson('api=ping').then(function (x) { if (x && x.ok) { window.API_OK = true; clearTimeout(t0); } else location.replace(window.API_FALLBACK); }, function () { location.replace(window.API_FALLBACK); });
-  }
+  iniciarPonte();
   if (!api()) { fimBoot(); return carregar(); }
   if (!TOKEN) return telaLogin({});   // sem sessão: mostra o login na hora, sem esperar o servidor
   // abre na hora com os últimos dados salvos neste aparelho e atualiza por trás
