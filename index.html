@@ -899,12 +899,17 @@ body.apres .sairbtn,body.apres .so-cel-menu{display:none}
 .conf-x{all:unset;cursor:pointer;color:#8a8a86;padding:2px 6px}
 .conf-box p{margin:8px 0 0;font-size:13px;color:#444;line-height:1.5}
 .panel.arq{margin-bottom:16px}.arq-sub{font-size:13px;color:var(--sub);margin:0 0 12px}
-.arq-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.arq-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+@media (max-width:860px){.arq-g{grid-template-columns:1fr 1fr}.arq-i{padding:9px 10px}.arq-i small{display:none}}
 .arq-i{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:#111;background:#fff}
 .arq-i:hover{border-color:#111}.arq-i i{font-style:normal;width:28px;height:28px;border-radius:8px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
 .arq-i b{display:block;font-size:13px}.arq-i small{font-size:11.5px;color:var(--sub)}
 .arq-i.off{opacity:.55}.arq-i.off i{background:#D9D9D6;color:#555}
 @media (max-width:860px){.conf-box{left:10px;right:10px;bottom:10px;width:auto}}
+
+/* mais limpo */
+.head .kicker{display:none}
+.conf{margin-top:8px}
 </style>
 </head>
 <body>
@@ -965,7 +970,7 @@ body.apres .sairbtn,body.apres .so-cel-menu{display:none}
 
     <!-- ETAPAS DO PS -->
     <section class="pg" id="etapas">
-      <div class="head"><div><p class="kicker">Processo Seletivo</p><h1>Etapas do PS</h1><p>O que fazer em cada etapa, na ordem, com data, hora e o botão certo. As planilhas geradas ficam aqui para vocês revisarem.</p></div>
+      <div class="head"><div><p class="kicker">Processo Seletivo</p><h1>Etapas do PS</h1><p>Cada tarefa na ordem, com data e hora.</p></div>
         <div class="acts"><a class="btn ghost" target="_blank" id="wfCentral" href="#">Planilha Central ↗</a></div></div>
       <div class="wf-tabs" id="wfTabs"></div>
       <div id="wfHero"></div>
@@ -975,7 +980,7 @@ body.apres .sairbtn,body.apres .so-cel-menu{display:none}
 
     <!-- O QUE FALTA TRAZER -->
     <section class="pg" id="pendencias">
-      <div class="head"><div><p class="kicker">Processo Seletivo</p><h1>O que falta trazer</h1><p>Os dados que ainda não existem e as configurações de uma vez só. Preencha aqui mesmo; o aviso das 9h cobra cada um no prazo.</p></div></div>
+      <div class="head"><div><p class="kicker">Processo Seletivo</p><h1>O que falta trazer</h1><p>O app cobra cada item no prazo.</p></div></div>
       <div id="pendLista"></div>
     </section>
 
@@ -989,7 +994,7 @@ body.apres .sairbtn,body.apres .so-cel-menu{display:none}
 
     <!-- RECADOS -->
     <section class="pg" id="recados">
-      <div class="head"><div><p class="kicker">Processo Seletivo</p><h1>Recados e mensagens</h1><p>Os textos já vêm com as datas e os links deste PS. Revise o que estiver marcado, copie e mande no horário.</p></div>
+      <div class="head"><div><p class="kicker">Processo Seletivo</p><h1>Recados e mensagens</h1><p>Revise, copie e mande no horário.</p></div>
         <div class="acts"><button class="btn ghost" onclick="rodar('lembrete',this)">Mandar lembrete agora</button></div></div>
       <div id="listaRec"></div>
     </section>
@@ -1011,7 +1016,7 @@ body.apres .sairbtn,body.apres .so-cel-menu{display:none}
 
     <!-- CORREÇÃO -->
     <section class="pg" id="correcao">
-      <div class="head"><div><h1>Correção de cases</h1><p>Dois corretores por case. Nota de 1 a 3 em cada critério; o app converte para 0 a 100.</p></div><div class="acts" id="corrActs"></div></div>
+      <div class="head"><div><h1>Correção de cases</h1><p>Dois corretores por case, nota de 1 a 3.</p></div><div class="acts" id="corrActs"></div></div>
       <div id="corrHero"></div>
       <div class="sec-h"><h3 id="corrQuem">Seus cases</h3><span id="corrN"></span></div>
       <div id="corrLista"></div>
@@ -1020,7 +1025,7 @@ body.apres .sairbtn,body.apres .so-cel-menu{display:none}
 
     <!-- ENTREVISTAS -->
     <section class="pg" id="entrevistas">
-      <div class="head"><div><h1>Entrevistas</h1><p>Avalie logo depois de cada entrevista: nota de 0 a 3 por critério, recomendação e comentário.</p></div><div class="acts" id="entActs"></div></div>
+      <div class="head"><div><h1>Entrevistas</h1><p>Avalie logo depois de cada entrevista.</p></div><div class="acts" id="entActs"></div></div>
       <div class="rodadas" id="entRodadas"></div>
       <div id="entHero"></div>
       <div class="sec-h"><h3>Suas entrevistas</h3><span id="entN"></span></div>
@@ -1030,7 +1035,7 @@ body.apres .sairbtn,body.apres .so-cel-menu{display:none}
 
     <!-- RANKING -->
     <section class="pg" id="ranking">
-      <div class="head"><div><h1>Ranking</h1><p>Todas as notas num lugar só: GMAT, case e entrevistas. Atualiza a cada nota lançada.</p></div><div class="acts" id="rkActs"></div></div>
+      <div class="head"><div><h1>Ranking</h1><p>GMAT, case e entrevistas numa tela só.</p></div><div class="acts" id="rkActs"></div></div>
       <div id="rkHero"></div>
       <div class="rk-bar"><div class="rodadas" id="rkEtapas"></div><input class="inp" id="rkBusca" placeholder="Buscar candidato, empresa ou tutor" oninput="renderRanking(D)"></div>
       <div class="panel rk-wrap"><div id="rkTabela"></div></div>
@@ -1128,15 +1133,15 @@ body.apres .sairbtn,body.apres .so-cel-menu{display:none}
 
     <!-- TESTAR -->
     <section class="pg" id="testar">
-      <div class="head"><div><p class="kicker">Processo Seletivo</p><h1>Testar o app</h1><p>Cada pessoa faz o próprio ensaio, quando e onde quiser. Nada sai para candidatos.</p></div></div>
-      <div id="linkAppBox"></div>
+      <div class="head"><div><p class="kicker">Processo Seletivo</p><h1>Testar o app</h1><p>Um PS de mentira só seu. Nada sai para candidatos.</p></div></div>
       <div hidden><b id="demoDest"></b><i id="d5Bar"></i><span id="d5Txt"></span></div>
       <div id="testesBox"></div>
-      <div id="arqEnsaio"></div>
       <div class="demo5" id="demo5"></div>
       <div id="roteiro"></div>
+      <div id="arqEnsaio"></div>
       <div class="sec-h so-com" style="margin-top:28px"><h3>Configurações</h3><span>só a comissão vê</span></div>
       <div id="avisosBox"></div>
+      <div id="linkAppBox" class="so-com"></div>
       <div id="acessosBox" class="so-com"></div>
       <div class="panel so-com" style="margin-bottom:16px"><h2>Remetente dos e-mails aos candidatos</h2><div id="remetenteCfg"></div></div>
       <div class="passo so-com"><div class="n">A</div><div><b>Autoteste</b><p>Roda o fluxo inteiro com 59 inscrições fictícias e compara 15 resultados com o esperado. Não grava nem envia nada.</p></div><button class="btn" onclick="autoteste(this)">Rodar autoteste</button></div>
@@ -2447,18 +2452,18 @@ function encadear(acoes, btn, fim) {
   prox();
 }
 var DEMO5 = [
-  { k: 'prep', conf: ['gmail', 'ensaio', 'inscritos'], esp: 'Chega no seu e-mail “PS Ensaio · 50 inscritos” e a faixa SEU ENSAIO aparece no topo.', t: 'Preparar o ensaio', d: '50 candidatos fictícios e o relatório diário no seu e-mail.', b: 'Preparar', fn: function (btn) { encadear([['ensaio'], ['relatorio']], btn, function () { feitoD5('prep'); toast('Pronto. Confira o relatório no seu e-mail.'); }); } },
-  { k: 'insc', conf: ['app:inscricoes', 'inscritos'], esp: '50 pessoas na lista, sem repetidos e com os cursos em português.', t: 'Inscrições limpas sozinhas', d: '59 envios viram 50 pessoas: duplicados, testes e inglês resolvidos.', b: 'Mostrar', fn: function () { feitoD5('insc'); ir('inscricoes'); } },
-  { k: 'aloc', conf: ['alocacao', 'validacao', 'app:envio'], esp: 'Panvel 17 · Fleury 17 · Petz Cobasi 16, tudo verde na validação (só o aviso amarelo de telefones).', t: 'Alocação em um clique', d: 'Empresas em terços, conflitos respeitados e candidatas com a tutora.', b: 'Alocar e validar', fn: function (btn) { encadear([['alocar'], ['validar']], btn, function () { feitoD5('aloc'); ir('envio'); }); } },
-  { k: 'envio', conf: ['gmail', 'distribuicao', 'pasta', 'contatos'], esp: 'Chega “[TESTE] Poli Finance - Processo Seletivo” com a planilha de distribuição anexada. A planilha e os contatos .vcf ficam na pasta do ensaio.', t: 'Check duplo e envio', d: 'Dois checks liberam o e-mail dos cases com a planilha no padrão PF.', b: 'Dar os checks e enviar', fn: function (btn) {
+  { k: 'prep', conf: ['gmail', 'app:inscricoes'], esp: 'O relatório “PS Ensaio · 50 inscritos” chega no seu e-mail.', t: 'Preparar o ensaio', d: '50 candidatos fictícios.', b: 'Preparar', fn: function (btn) { encadear([['ensaio'], ['relatorio']], btn, function () { feitoD5('prep'); toast('Pronto. Confira o relatório no seu e-mail.'); }); } },
+  { k: 'insc', conf: ['app:inscricoes'], esp: '50 pessoas, sem repetidos.', t: 'Inscrições limpas sozinhas', d: 'Duplicados e testes removidos sozinhos.', b: 'Mostrar', fn: function () { feitoD5('insc'); ir('inscricoes'); } },
+  { k: 'aloc', conf: ['app:envio'], esp: 'Panvel 17 · Fleury 17 · Petz Cobasi 16, validação verde.', t: 'Alocação em um clique', d: 'Empresas e tutores em um clique.', b: 'Alocar e validar', fn: function (btn) { encadear([['alocar'], ['validar']], btn, function () { feitoD5('aloc'); ir('envio'); }); } },
+  { k: 'envio', conf: ['xlsx', 'porEmpresa', 'pasta', 'gmail'], esp: 'O e-mail dos cases chega com a distribuição em Excel, no padrão PF.', t: 'Check duplo e envio', d: 'Dois checks liberam o e-mail dos cases.', b: 'Dar os checks e enviar', fn: function (btn) {
       encadear([['envio', true]], btn, function () {
         var c = (D.checks || []).filter(function (x) { return x.tipo === 'envio'; })[0];
         if (!c) { feitoD5('envio'); return; }
         encadear([['aprovar', c.id], ['aprovar', c.id], ['envio', true]], btn, function () { feitoD5('envio'); toast('Enviado. O e-mail com a planilha chegou para você.'); });
       }); } },
-  { k: 'avisos', conf: ['gmail'], esp: 'Chega “[TESTE] Central PS · … para hoje”. No celular, aparece como notificação do Gmail.', t: 'Avisos automáticos', d: 'O aviso das 9h chega como notificação do Gmail no celular, igual no PS real. A partir de amanhã ele chega sozinho, todo dia, enquanto o seu ensaio estiver aberto.', b: 'Receber o aviso agora', fn: function (btn) { encadear([['lembrete']], btn, function () { feitoD5('avisos'); toast('Aviso enviado. Confira o seu e-mail.'); }); } },
-  { k: 'com', conf: ['app:recados'], esp: 'Os recados já trazem o link da planilha de distribuição e as datas do ensaio.', t: 'Comunicação pronta', d: 'Recados e mensagens com datas, horários e links deste PS. É só revisar e copiar.', b: 'Mostrar', fn: function () { feitoD5('com'); ir('recados'); } },
-  { k: 'visao', conf: ['app:etapas', 'app:analises'], esp: 'As 7 etapas do PS com data e hora, e o histórico de inscrições desde 2018.', t: 'O PS inteiro numa tela', d: 'Agenda de todas as etapas e o histórico desde 2018.', b: 'Mostrar', fn: function () { feitoD5('visao'); ir('crono'); } }
+  { k: 'avisos', conf: ['gmail'], esp: 'O aviso das 9h chega no seu e-mail.', t: 'Avisos automáticos', d: 'O resumo do dia que chega às 9h.', b: 'Receber o aviso agora', fn: function (btn) { encadear([['lembrete']], btn, function () { feitoD5('avisos'); toast('Aviso enviado. Confira o seu e-mail.'); }); } },
+  { k: 'com', conf: ['app:recados'], esp: 'Recados com datas e links prontos.', t: 'Comunicação pronta', d: 'Textos do Urgente e dos grupos prontos.', b: 'Mostrar', fn: function () { feitoD5('com'); ir('recados'); } },
+  { k: 'visao', conf: ['app:etapas'], esp: 'As 7 etapas do PS com data e hora.', t: 'O PS inteiro numa tela', d: 'Todas as etapas numa tela.', b: 'Mostrar', fn: function () { feitoD5('visao'); ir('crono'); } }
 ];
 function testeRapido(i, btn) { if (i > 0 && D && !D.ensaio) { toast('Primeiro abra o seu ensaio (passo 1).', true); return; } DEMO5[i].fn(btn); }
 
@@ -2469,7 +2474,10 @@ function itemConfira(k) {
   var L = (D && D.links) || {};
   if (k === 'gmail') return { t: 'Seu e-mail', url: GMAIL_TESTE, tipo: 'email' };
   if (k === 'ensaio') return { t: 'Planilha do seu ensaio', url: (D && D.ensaioPlanilha) || '', tipo: 'planilha' };
-  if (k === 'pasta') return { t: 'Pasta com os arquivos gerados', url: L.pasta || '', tipo: 'pasta' };
+  if (k === 'pasta') return { t: 'Pasta do PS', url: L.pasta || '', tipo: 'pasta' };
+  if (k === 'xlsx') return { t: 'Distribuição (Excel PF)', url: L.distribuicaoXlsx || '', tipo: 'planilha' };
+  if (k === 'porEmpresa') return { t: 'Candidatos por empresa', url: L.porEmpresa || '', tipo: 'planilha' };
+  if (k === 'alocacao') return { t: 'Planilha de alocação', url: L.alocacao || '', tipo: 'planilha' };
   if (k === 'contatos') { var a = (D && D.contatos && D.contatos.arquivos) || []; return { t: 'Contatos .vcf', url: a.length ? a[0].url : '', tipo: 'arquivo' }; }
   if (k.indexOf('app:') === 0) return { t: nomePagina(k.slice(4)), pg: k.slice(4), tipo: 'app' };
   return { t: NOMES_LINK[k] || k, url: L[k] || '', tipo: 'planilha' };
@@ -2477,7 +2485,7 @@ function itemConfira(k) {
 var ICO_CONF = { email: '✉', planilha: '▦', pasta: '▤', arquivo: '⇩', app: '→' };
 function confiraHtml(keys) {
   if (!keys || !keys.length) return '';
-  return '<div class="conf"><span class="conf-t">Onde conferir</span>' + keys.map(function (k) {
+  return '<div class="conf">' + keys.map(function (k) {
     var x = itemConfira(k), ic = '<i>' + ICO_CONF[x.tipo] + '</i>';
     if (x.pg) return '<button class="conf-i conf-app" onclick="ir(\'' + x.pg + '\')">' + ic + esc(x.t) + '</button>';
     if (!x.url) return '<span class="conf-i off" title="Aparece depois que este passo for feito">' + ic + esc(x.t) + '</span>';
@@ -2493,11 +2501,10 @@ function mostrarConfira(titulo, esp, keys) {
 function renderArquivosEnsaio(d) {
   var box = $('arqEnsaio'); if (!box) return;
   if (!d || !d.ensaio) { box.innerHTML = ''; return; }
-  var ks = ['ensaio', 'pasta', 'inscritos', 'alocacao', 'validacao', 'distribuicao', 'contatos', 'correcao', 'avaliacoes', 'status', 'compliance'];
-  var it = ks.map(itemConfira), prontos = it.filter(function (x) { return x.url; }).length;
-  box.innerHTML = '<div class="panel arq"><div class="hp-h"><h2>Arquivos do seu ensaio</h2><span>' + prontos + ' de ' + it.length + ' gerados</span></div><p class="arq-sub">Tudo o que o teste cria fica aqui: a planilha do seu ensaio, a pasta no Drive e cada planilha gerada. Os e-mails chegam em <b>' + esc(d.emailTeste || 'seu e-mail') + '</b>.</p><div class="arq-g">' +
-    it.map(function (x) { return x.url ? '<a class="arq-i" target="_blank" rel="noopener" href="' + esc(x.url) + '"><i>' + ICO_CONF[x.tipo] + '</i><span><b>' + esc(x.t) + '</b><small>abrir ↗</small></span></a>' : '<div class="arq-i off"><i>' + ICO_CONF[x.tipo] + '</i><span><b>' + esc(x.t) + '</b><small>ainda não gerado</small></span></div>'; }).join('') +
-    '<a class="arq-i" target="_blank" rel="noopener" href="' + GMAIL_TESTE + '"><i>✉</i><span><b>E-mails do teste</b><small>abrir o Gmail ↗</small></span></a></div></div>';
+  var it = ['xlsx', 'porEmpresa', 'contatos', 'pasta'].map(itemConfira);
+  box.innerHTML = '<div class="panel arq"><div class="hp-h"><h2>Arquivos gerados</h2><span>' + it.filter(function (x) { return x.url; }).length + ' de ' + it.length + '</span></div><div class="arq-g">' +
+    it.map(function (x) { return x.url ? '<a class="arq-i" target="_blank" rel="noopener" href="' + esc(x.url) + '"><i>' + ICO_CONF[x.tipo] + '</i><span><b>' + esc(x.t) + '</b><small>abrir ↗</small></span></a>' : '<div class="arq-i off"><i>' + ICO_CONF[x.tipo] + '</i><span><b>' + esc(x.t) + '</b><small>sai no envio</small></span></div>'; }).join('') +
+    '<a class="arq-i" target="_blank" rel="noopener" href="' + GMAIL_TESTE + '"><i>✉</i><span><b>E-mails do teste</b><small>abrir ↗</small></span></a></div></div>';
 }
 
 function renderDemo5() {
@@ -2505,7 +2512,7 @@ function renderDemo5() {
   var n = DEMO5.filter(function (x) { return D5[x.k]; }).length, prox = DEMO5.filter(function (x) { return !D5[x.k]; })[0];
   $('demo5').innerHTML = DEMO5.map(function (x, i) {
     var st = D5[x.k] ? ' ok' : (prox && prox.k === x.k ? ' atual' : '');
-    return '<div class="d5' + st + '"><span class="d5n">' + (D5[x.k] ? '✓' : i + 1) + '</span><div><b>' + esc(x.t) + '</b><p>' + esc(x.d) + '</p>' + (st ? '<p class="d5-esp"><b>O que você deve ver:</b> ' + esc(x.esp || '') + '</p>' + confiraHtml(x.conf) : '') + '</div><button class="btn' + (st === ' atual' ? '' : ' ghost') + ' sm" onclick="testeRapido(' + i + ',this)">' + esc(D5[x.k] ? 'Refazer' : x.b) + '</button></div>';
+    return '<div class="d5' + st + '"><span class="d5n">' + (D5[x.k] ? '✓' : i + 1) + '</span><div><b>' + esc(x.t) + '</b><p>' + esc(st === ' atual' ? x.d : (D5[x.k] ? x.esp : x.d)) + '</p>' + (st ? confiraHtml(x.conf) : '') + '</div>' + (D5[x.k] ? '' : '<button class="btn' + (st === ' atual' ? '' : ' ghost') + ' sm" onclick="testeRapido(' + i + ',this)">' + esc(x.b) + '</button>') + '</div>';
   }).join('') + '';
   $('d5Bar').style.width = Math.round(n / DEMO5.length * 100) + '%';
   $('d5Txt').textContent = n + ' de ' + DEMO5.length;
@@ -2585,32 +2592,32 @@ function renderChamaTeste(d) {
 }
 var ROTEIRO = [
   { fase: 'Começo', passos: [
-    { id: 'p1', conf: ['ensaio', 'pasta'], t: 'Abrir o seu ensaio', acao: [['ensaio']], b: 'Abrir ensaio', ir: 'hoje', faca: 'Cria um PS de mentira só seu, com 50 candidatos fictícios.', espera: 'Aparece a faixa SEU ENSAIO no topo. Ninguém mais vê o que você fizer.' },
+    { id: 'p1', conf: ['pasta'], t: 'Abrir o seu ensaio', acao: [['ensaio']], b: 'Abrir ensaio', ir: 'hoje', faca: 'Cria um PS de mentira só seu, com 50 candidatos fictícios.', espera: 'Aparece a faixa SEU ENSAIO no topo. Ninguém mais vê o que você fizer.' },
     { id: 'p2', conf: ['gmail'], t: 'Conferir o e-mail de saída', acao: [['emailTeste']], b: 'Enviar e-mail de teste', faca: 'Manda um e-mail de teste para você.', espera: 'Chega “[TESTE] A Central PS está enviando e-mails” em até 1 minuto (veja o spam).' },
     { id: 'p3', conf: ['app:crono'], t: 'Ver o cronograma', ir: 'crono', faca: 'Navegue pelos meses da agenda.', espera: 'Inscrições no mês passado, envio dos cases hoje, entrega, call e entrevistas nas próximas semanas.' } ] },
   { fase: 'Inscrições', passos: [
-    { id: 'i1', conf: ['inscritos', 'app:inscricoes'], t: 'Limpeza das inscrições', acao: [['limpar']], b: 'Limpar inscrições', ir: 'inscricoes', faca: 'O app junta repetidos, tira testes e traduz respostas em inglês.', espera: '50 pessoas únicas de 59 envios. 3 telefones marcados como inválidos.' },
+    { id: 'i1', conf: ['app:inscricoes'], t: 'Limpeza das inscrições', acao: [['limpar']], b: 'Limpar inscrições', ir: 'inscricoes', faca: 'O app junta repetidos, tira testes e traduz respostas em inglês.', espera: '50 pessoas únicas de 59 envios. 3 telefones marcados como inválidos.' },
     { id: 'i2', conf: ['gmail'], t: 'Relatório de inscrições', acao: [['relatorio']], b: 'Enviar relatório', faca: 'Manda o relatório diário para você.', espera: 'Chega o relatório com inscritos por dia, ano e curso. No PS real ele sai sozinho às 10h.' } ] },
   { fase: 'Envio dos cases', passos: [
-    { id: 'e1', conf: ['alocacao', 'app:envio'], t: 'Alocar empresas e tutores', acao: [['alocar']], b: 'Alocar', ir: 'envio', faca: 'Distribui as empresas e os tutores.', espera: 'Panvel 17 · Fleury 17 · Petz Cobasi 16. Ninguém repete empresa e as candidatas ficam com a tutora.' },
-    { id: 'e2', conf: ['validacao', 'app:envio'], t: 'Validar', acao: [['validar']], b: 'Validar', ir: 'envio', faca: 'Confere duplicados, equilíbrio, conflitos e telefones.', espera: 'Tudo verde, só com o aviso amarelo de telefones.' },
+    { id: 'e1', conf: ['app:envio'], t: 'Alocar empresas e tutores', acao: [['alocar']], b: 'Alocar', ir: 'envio', faca: 'Distribui as empresas e os tutores.', espera: 'Panvel 17 · Fleury 17 · Petz Cobasi 16. Ninguém repete empresa e as candidatas ficam com a tutora.' },
+    { id: 'e2', conf: ['app:envio'], t: 'Validar', acao: [['validar']], b: 'Validar', ir: 'envio', faca: 'Confere duplicados, equilíbrio, conflitos e telefones.', espera: 'Tudo verde, só com o aviso amarelo de telefones.' },
     { id: 'e3', conf: ['alocacao'], t: 'Mexer na alocação antes do check', ir: 'planilhas', faca: 'Abra a planilha de alocação do seu ensaio (botão abaixo), troque um tutor e volte.', espera: 'A troca vale no envio. Nada muda na planilha real.' },
     { id: 'e4', conf: ['app:checks'], t: 'Pedir o check do envio', ir: 'envio', faca: 'Em Envio dos cases, clique em “Pedir check ou gerar”.', espera: 'Aparece um pedido em Checks.' },
     { id: 'e5', conf: ['app:checks'], t: 'Check duplo', ir: 'checks', faca: 'Em Checks, clique em “Dar meu check” duas vezes (no ensaio você dá os dois).', espera: 'O item vai para “Liberados recentemente”.' },
-    { id: 'e6', conf: ['gmail', 'distribuicao', 'pasta'], t: 'Gerar o envio', ir: 'envio', faca: 'Clique de novo em “Pedir check ou gerar”.', espera: 'Chega “[TESTE] Poli Finance - Processo Seletivo” com a planilha de distribuição no padrão PF e 3 pedidos de WhatsApp.' },
-    { id: 'e7', conf: ['contatos', 'app:mensagens'], t: 'Contatos para o grupo', ir: 'mensagens', faca: 'Abra o seu .vcf no celular (opcional).', espera: 'Os contatos aparecem como “PSEnsaio Nome”. Apague depois.' },
-    { id: 'e8', conf: ['app:tutoria', 'tutoria'], t: 'Tutorados', ir: 'tutoria', faca: 'Marque “Entrei em contato” em um tutorado.', espera: 'O anel do topo e a barra da equipe sobem na hora.' } ] },
+    { id: 'e6', conf: ['xlsx', 'porEmpresa', 'pasta', 'gmail'], t: 'Gerar o envio', ir: 'envio', faca: 'Clique de novo em “Pedir check ou gerar”.', espera: 'Chega “[TESTE] Poli Finance - Processo Seletivo” com a planilha de distribuição no padrão PF e 3 pedidos de WhatsApp.' },
+    { id: 'e7', conf: ['contatos'], t: 'Contatos para o grupo', ir: 'mensagens', faca: 'Abra o seu .vcf no celular (opcional).', espera: 'Os contatos aparecem como “PSEnsaio Nome”. Apague depois.' },
+    { id: 'e8', conf: ['app:tutoria'], t: 'Tutorados', ir: 'tutoria', faca: 'Marque “Entrei em contato” em um tutorado.', espera: 'O anel do topo e a barra da equipe sobem na hora.' } ] },
   { fase: 'Comunicação', passos: [
-    { id: 'c1', conf: ['app:recados', 'distribuicao'], t: 'Recado com link automático', ir: 'recados', faca: 'Abra “Alocação de candidatos e tutores”.', espera: 'O link da planilha de distribuição já está no texto.' },
+    { id: 'c1', conf: ['app:recados', 'xlsx'], t: 'Recado com link automático', ir: 'recados', faca: 'Abra “Alocação de candidatos e tutores”.', espera: 'O link da planilha de distribuição já está no texto.' },
     { id: 'c2', conf: ['app:recados'], t: 'Editar e marcar um recado', ir: 'recados', faca: 'Em “Instruções da correção”, clique em Editar, mude uma frase, salve e depois clique em “Enviado ✓”.', espera: 'O recado fica com a etiqueta “editado” e vai para Enviado. Recados não precisam de check.' },
-    { id: 'c3', conf: ['app:checks', 'compliance', 'pasta'], t: 'Formulário de compliance', ir: 'etapas', faca: 'Em Etapas do PS → Correção, clique em “Gerar formulário” no Compliance e dê os dois checks em Checks.', espera: 'O formulário abre com a logo do PF e o link aparece no recado.' },
+    { id: 'c3', conf: ['app:checks', 'pasta'], t: 'Formulário de compliance', ir: 'etapas', faca: 'Em Etapas do PS → Correção, clique em “Gerar formulário” no Compliance e dê os dois checks em Checks.', espera: 'O formulário abre com a logo do PF e o link aparece no recado.' },
     { id: 'c4', conf: ['gmail'], t: 'Aviso das 9h', acao: [['lembrete']], b: 'Receber o aviso', faca: 'Manda agora o e-mail que sai todo dia às 9h.', espera: 'No celular aparece a notificação do Gmail com o aviso: o que é hoje, amanhã e em 3 dias e os checks esperando você. Amanhã às 9h ele chega sozinho, como no PS real.' } ] },
   { fase: 'Avaliação', passos: [
-    { id: 'a1', conf: ['correcao', 'app:correcao'], t: 'Alocar corretores', acao: [['alocarCorrecao']], b: 'Alocar corretores', ir: 'correcao', faca: 'Dois corretores por case, sem corrigir o próprio tutorado.', espera: 'Os cases aparecem em Correção de cases, com a equipe embaixo.' },
-    { id: 'a2', conf: ['app:correcao', 'correcao'], t: 'Corrigir um case', ir: 'correcao', faca: 'Clique em “Corrigir”, dê as notas de 1 a 3, escreva um comentário e salve.', espera: 'O card fica verde com a nota de 0 a 100.' },
-    { id: 'a3', conf: ['avaliacoes', 'app:ranking'], t: 'Notas de todo mundo', acao: [['notasFicticias']], b: 'Lançar notas fictícias', ir: 'ranking', faca: 'Preenche as notas dos outros corretores e da 1ª entrevista.', espera: 'O ranking enche, com ⚠ onde os corretores discordaram.' },
-    { id: 'a4', conf: ['status', 'app:ranking'], t: 'Ranking', ir: 'ranking', faca: 'Troque a etapa, marque um aprovado, digite um GMAT e baixe o .csv.', espera: 'A tabela reordena e o .csv abre no Excel.' },
-    { id: 'a5', conf: ['app:entrevistas', 'avaliacoes'], t: 'Avaliar uma entrevista', ir: 'entrevistas', faca: 'Clique em “Avaliar”, dê as notas de 0 a 3 e a recomendação.', espera: 'A nota entra no ranking.' } ] },
+    { id: 'a1', conf: ['app:correcao'], t: 'Alocar corretores', acao: [['alocarCorrecao']], b: 'Alocar corretores', ir: 'correcao', faca: 'Dois corretores por case, sem corrigir o próprio tutorado.', espera: 'Os cases aparecem em Correção de cases, com a equipe embaixo.' },
+    { id: 'a2', conf: ['app:correcao'], t: 'Corrigir um case', ir: 'correcao', faca: 'Clique em “Corrigir”, dê as notas de 1 a 3, escreva um comentário e salve.', espera: 'O card fica verde com a nota de 0 a 100.' },
+    { id: 'a3', conf: ['app:ranking'], t: 'Notas de todo mundo', acao: [['notasFicticias']], b: 'Lançar notas fictícias', ir: 'ranking', faca: 'Preenche as notas dos outros corretores e da 1ª entrevista.', espera: 'O ranking enche, com ⚠ onde os corretores discordaram.' },
+    { id: 'a4', conf: ['app:ranking'], t: 'Ranking', ir: 'ranking', faca: 'Troque a etapa, marque um aprovado, digite um GMAT e baixe o .csv.', espera: 'A tabela reordena e o .csv abre no Excel.' },
+    { id: 'a5', conf: ['app:entrevistas'], t: 'Avaliar uma entrevista', ir: 'entrevistas', faca: 'Clique em “Avaliar”, dê as notas de 0 a 3 e a recomendação.', espera: 'A nota entra no ranking.' } ] },
   { fase: 'Fim', passos: [
     { id: 'r1', conf: ['gmail', 'app:emails'], t: 'E-mail de aprovação', ir: 'emails', faca: 'Em “Aprovado para a 1ª entrevista”: Preparar envio → Usar todos → Pedir check → dois checks → Disparar.', espera: 'Chega um “[TESTE]” só para você, dizendo para quantos candidatos iria.' },
     { id: 'r2', conf: [], t: 'Encerrar o seu ensaio', acao: [['sairEnsaio']], b: 'Encerrar meu ensaio', ir: 'hoje', faca: 'Apaga o seu ensaio e volta para o PS real.', espera: 'A faixa SEU ENSAIO some.' } ] }
@@ -2624,12 +2631,9 @@ function renderTestes() {
       '<div class="rt-prog claro"><div class="rt-bar"><i style="width:' + Math.round(n / tot * 100) + '%"></i></div><span>' + n + ' de ' + tot + '</span></div>' +
       '<div class="tcard-acts">' + (on && !fim ? '<button class="btn" onclick="rodarProxTeste(this)">' + (n ? 'Continuar' : 'Começar') + '</button>' : '<button class="btn' + (on ? ' ghost' : '') + '" onclick="escolherTeste(\'' + modo + '\',' + (fim ? 'true' : 'false') + ')">' + (fim ? 'Refazer' : (n ? 'Continuar este' : 'Escolher este')) + '</button>') + '</div></div>';
   };
-  var est = D.ensaio ? '<div class="ens-box"><div><b>Seu ensaio está aberto</b><small>Só você vê. Os e-mails chegam só em ' + esc(D.emailTeste || '') + '. Funciona em qualquer aparelho: entre com o mesmo e-mail e continue de onde parou.</small></div>' +
-      (D.ensaioPlanilha ? '<a class="btn ghost sm" target="_blank" href="' + esc(D.ensaioPlanilha) + '">Planilha do ensaio</a>' : '') + '<button class="btn ghost sm" onclick="encerrarMeuEnsaio(this)">Encerrar meu ensaio</button></div>'
-    : '<div class="ens-box off"><div><b>Você está no PS real</b><small>O primeiro passo de cada teste abre um ensaio só seu. Ninguém mais vê o que você fizer e cada um encerra o seu quando quiser.</small></div></div>';
-  box.innerHTML = '<div class="tcards">' + card('rapido', 'Teste rápido', '5 min', 'Sete cliques mostram o PS inteiro: inscrições, alocação, check duplo, envio, avisos e agenda.', nR, DEMO5.length) +
-    card('completo', 'Teste completo', '30 min', 'Cada etapa do PS como vai acontecer, da inscrição ao ranking. Você confere cada resultado e marca “Funcionou”.', nC, l.length) + '</div>' + est +
-    '<div class="sec-h"><h3>' + (TESTE_MODO === 'completo' ? 'Teste completo' : 'Teste rápido') + '</h3><span>' + (TESTE_MODO === 'completo' ? 'a faixa no topo leva você passo a passo' : 'siga os botões em ordem') + '</span></div>';
+  var est = '';
+  box.innerHTML = '<div class="tcards">' + card('rapido', 'Teste rápido', '5 min', 'O PS inteiro em 7 cliques.', nR, DEMO5.length) +
+    card('completo', 'Teste completo', '30 min', 'Cada etapa, como vai acontecer.', nC, l.length) + '</div>' + est;
   if (TESTE_MODO === 'completo') renderRoteiro(); else renderDemo5();
   $('demo5').hidden = TESTE_MODO === 'completo'; $('roteiro').hidden = TESTE_MODO !== 'completo';
 }
