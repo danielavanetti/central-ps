@@ -1,0 +1,31 @@
+{
+ "name": "Central do Curso",
+ "short_name": "Curso",
+ "id": "/central-ps/apps/curso/",
+ "lang": "pt",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0c1d36",
+ "theme_color": "#0c1d36",
+ "icons": [
+  {
+   "src": "https://danielavanetti.github.io/central-ps/apps/curso/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "https://danielavanetti.github.io/central-ps/apps/curso/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "https://danielavanetti.github.io/central-ps/apps/curso/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

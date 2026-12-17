@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Central de Eventos · Poli Finance</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Eventos">
+<meta name="theme-color" content="#0c1d36">
+<link rel="apple-touch-icon" sizes="180x180" href="https://danielavanetti.github.io/central-ps/apps/eventos/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://danielavanetti.github.io/central-ps/apps/eventos/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0c1d36;overflow:hidden;font:14px/1.45 Montserrat,-apple-system,system-ui,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#eef1f6}
+.capa{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#c9d5ea;background:#0c1d36;transition:opacity .3s;z-index:2}
+.capa img{width:96px;height:96px;border-radius:22px}
+.inst{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;width:min(460px,94vw);background:#0c1d36;color:#fff;border:2px solid #fff;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 40px -12px rgba(0,0,0,.6)}
+.inst[hidden]{display:none}.inst img{width:42px;height:42px;border-radius:10px;flex:none}.inst div{flex:1}.inst b{display:block;font-size:14px}.inst small{display:block;color:#c9d5ea;font-size:12.5px}
+.inst button{flex:none;border:0;border-radius:10px;min-height:40px;padding:0 14px;font:700 13px inherit;cursor:pointer;background:#fff;color:#0c1d36}
+.inst .x{background:transparent;color:#c9d5ea;font-size:20px;padding:0 6px;min-height:40px}
+.direto{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top));z-index:3;background:#0c1d36;color:#fff;font:600 12px inherit;padding:8px 12px;border-radius:999px;text-decoration:none;opacity:.9;transition:opacity .4s}
+</style>
+</head>
+<body>
+<div class="capa" id="capa"><img src="icon-192.png" alt=""><span>Abrindo Central de Eventos…</span></div>
+<a class="direto" id="direto" target="_top">Não abriu? Abrir direto</a>
+<iframe id="app" title="Central de Eventos" allow="clipboard-write; clipboard-read"></iframe>
+<div class="inst" id="inst" hidden><img src="icon-192.png" alt=""><div><b>Instalar Central de Eventos</b><small id="instTxt">Vira um app na tela inicial, com o próprio ícone.</small></div><button id="instOk">Instalar</button><button class="x" id="instX" aria-label="Fechar">×</button></div>
+<script>
+(function () {
+  var ID = 'eventos', URL_APP = 'https://script.google.com/a/usp.br/macros/s/AKfycbzSmkK2iArKteIdybQizURGDci9-CpPR5SzbOb4a3CW3SfYu2fNOW4ZVQ18JE6Y4sXr/exec';
+  var get = function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+  var set = function (k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) { } };
+  var instalado = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  function endereco() {
+    var q = [];
+    if (ID === 'eventos' || ID === 'comu') q.push('w=1');
+    if (ID === 'eventos' && get('eventos_token')) q.push('t=' + encodeURIComponent(get('eventos_token')));
+    if (ID === 'comu' && get('comu_token')) q.push('t=' + encodeURIComponent(get('comu_token')));
+    if (ID === 'comu' && get('comu_aparelho')) q.push('a=' + encodeURIComponent(get('comu_aparelho')));
+    return URL_APP + (q.length ? (URL_APP.indexOf('?') < 0 ? '?' : '&') + q.join('&') : '');
+  }
+  var f = document.getElementById('app');
+  f.onload = function () { var c = document.getElementById('capa'); if (c) { c.style.opacity = 0; setTimeout(function () { c.remove(); }, 300); } };
+  f.src = endereco();
+  var dl = document.getElementById('direto'); dl.href = endereco();
+  setTimeout(function () { dl.style.opacity = 0; setTimeout(function () { dl.remove(); }, 400); }, 10000);
+  // os apps avisam quando a pessoa entra: o login fica guardado aqui e o app abre direto da próxima vez
+  addEventListener('message', function (e) {
+    var host = ''; try { host = new URL(e.origin).hostname; } catch (x) { }
+    if (!/(^|\.)googleusercontent\.com$|(^|\.)google\.com$/.test(host)) return;
+    var d = e.data || {};
+    if (d.eventos === 'token') set('eventos_token', d.token);
+    if (d.comu === 'token') { set('comu_token', d.token); if (d.aparelho) set('comu_aparelho', d.aparelho); }
+  });
+  // convite para instalar (só no navegador, não dentro do app instalado)
+  if (instalado || get('inst_fechou_' + ID)) return;
+  var box = document.getElementById('inst'), ok = document.getElementById('instOk'), txt = document.getElementById('instTxt'), pedido = null;
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; box.hidden = false; });
+  setTimeout(function () {
+    if (pedido) return;
+    if (ios) { txt.textContent = 'No Safari: toque em Compartilhar e depois em “Adicionar à Tela de Início”.'; ok.hidden = true; }
+    else txt.textContent = 'No Chrome: menu ⋮ e “Instalar app” (ou “Adicionar à tela inicial”).';
+    box.hidden = false;
+  }, 2500);
+  ok.onclick = function () { if (pedido) { pedido.prompt(); pedido.userChoice.then(function () { box.hidden = true; }); } };
+  document.getElementById('instX').onclick = function () { box.hidden = true; set('inst_fechou_' + ID, '1'); };
+})();
+</script>
+</body>
+</html>
