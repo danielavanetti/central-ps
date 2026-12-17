@@ -936,6 +936,7 @@ button:disabled{font-variant-numeric:tabular-nums}
 .fi-com-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}.fi-com-h span:not(.pill){color:var(--sub)}
 .fi-com p{margin:4px 0 0;font-size:14px;line-height:1.5}.fi-com .fi-fb{color:var(--sub);font-size:13px}
 @media (max-width:860px){.fi-nums{grid-template-columns:1fr 1fr}.fi-nums div:nth-child(3){border-left:0;border-top:1px solid var(--line)}.fi-nums div:nth-child(4){border-top:1px solid var(--line)}.ficha{padding:16px}}
+.boot-crono{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;margin-top:8px;min-height:20px;opacity:.85}
 </style>
 </head>
 <body>
@@ -1187,7 +1188,7 @@ button:disabled{font-variant-numeric:tabular-nums}
     </section>
   </main>
 </div>
-<div class="boot" id="boot"><div class="capa"><img class="logo" alt="Poli Finance"><span class="div"></span><div class="ps"><svg class="ps-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="19" cy="15" r="7.5"/><path d="M5 41c1.6-8.6 7.4-13 14-13 3.2 0 6.2 1 8.6 3"/><circle cx="35" cy="34" r="9"/><path d="M31 34.2l2.8 2.8 5.2-5.6"/></svg><span>Processo<br>Seletivo</span></div></div><div class="spin" aria-hidden="true"></div><div id="bootMsg">Abrindo…</div></div>
+<div class="boot" id="boot"><div class="capa"><img class="logo" alt="Poli Finance"><span class="div"></span><div class="ps"><svg class="ps-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="19" cy="15" r="7.5"/><path d="M5 41c1.6-8.6 7.4-13 14-13 3.2 0 6.2 1 8.6 3"/><circle cx="35" cy="34" r="9"/><path d="M31 34.2l2.8 2.8 5.2-5.6"/></svg><span>Processo<br>Seletivo</span></div></div><div class="spin" aria-hidden="true"></div><div id="bootMsg">Abrindo…</div><div id="bootCrono" class="boot-crono" aria-hidden="true"></div><script>(function(){var b=document.getElementById('boot'),c=document.getElementById('bootCrono'),t0=Date.now(),vis=true;setInterval(function(){var v=!b.hidden;if(v&&!vis)t0=Date.now();vis=v;if(!v)return;var s=Math.floor((Date.now()-t0)/1000);c.textContent=s<1?'':'\u23F1 '+Math.floor(s/60)+':'+('0'+s%60).slice(-2)},250)})();</script></div>
 <div class="login" id="login" hidden>
   <div class="lado"><div class="capa"><img class="logo" alt="Poli Finance"><span class="div"></span><div class="ps"><svg class="ps-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="19" cy="15" r="7.5"/><path d="M5 41c1.6-8.6 7.4-13 14-13 3.2 0 6.2 1 8.6 3"/><circle cx="35" cy="34" r="9"/><path d="M31 34.2l2.8 2.8 5.2-5.6"/></svg><span>Processo<br>Seletivo</span></div></div>
     <small>Acesso restrito aos membros do Poli Finance.</small></div>

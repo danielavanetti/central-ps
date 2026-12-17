@@ -26,7 +26,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#eef1f6
 </style>
 </head>
 <body>
-<div class="capa" id="capa"><img src="icon-192.png" alt=""><span>Abrindo Comunicação…</span></div>
+<div class="capa" id="capa"><img src="icon-192.png" alt=""><span>Abrindo Comunicação…</span><b id="crono" style="font-variant-numeric:tabular-nums;font-size:20px;color:#fff"></b></div>
 <a class="direto" id="direto" target="_top">Não abriu? Abrir direto</a>
 <iframe id="app" title="Comunicação" allow="clipboard-write; clipboard-read"></iframe>
 <div class="inst" id="inst" hidden><img src="icon-192.png" alt=""><div><b>Instalar Comunicação</b><small id="instTxt">Vira um app na tela inicial, com o próprio ícone.</small></div><button id="instOk">Instalar</button><button class="x" id="instX" aria-label="Fechar">×</button></div>
@@ -45,6 +45,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#eef1f6
     return URL_APP + (q.length ? (URL_APP.indexOf('?') < 0 ? '?' : '&') + q.join('&') : '');
   }
   var f = document.getElementById('app');
+  var t0 = Date.now(), ci = setInterval(function () { var c = document.getElementById('crono'); if (!c) { clearInterval(ci); return; } var s = Math.floor((Date.now() - t0) / 1000); c.textContent = '\u23F1 ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }, 250);
   f.onload = function () { var c = document.getElementById('capa'); if (c) { c.style.opacity = 0; setTimeout(function () { c.remove(); }, 300); } };
   f.src = endereco();
   var dl = document.getElementById('direto'); dl.href = endereco();
