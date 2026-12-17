@@ -38,6 +38,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#eef1f6
   var instalado = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   function endereco() {
     var q = [];
+    try { new URLSearchParams(location.search).forEach(function (v, k) { if (!/^(w|t|a)$/.test(k)) q.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)); }); } catch (e) { }
     if (ID === 'eventos' || ID === 'comu') q.push('w=1');
     if (ID === 'eventos' && get('eventos_token')) q.push('t=' + encodeURIComponent(get('eventos_token')));
     if (ID === 'comu' && get('comu_token')) q.push('t=' + encodeURIComponent(get('comu_token')));
@@ -57,7 +58,23 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#eef1f6
     var d = e.data || {};
     if (d.eventos === 'token') set('eventos_token', d.token);
     if (d.comu === 'token') { set('comu_token', d.token); if (d.aparelho) set('comu_aparelho', d.aparelho); }
+    if (d.comu === 'pedirNotif') pedirNotif(e.source);
+    if (d.comu === 'notif') notificar(d.titulo, d.corpo);
   });
+  // notificações do aparelho (o Comu pede e manda; esta página mostra)
+  var reg = null;
+  if (ID === 'comu' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(function (r) { reg = r; }).catch(function () { });
+  function estado() { return ('Notification' in window) ? Notification.permission : 'indisponivel'; }
+  function responder(alvo) { try { (alvo || f.contentWindow).postMessage({ comu: 'notifEstado', estado: estado() }, '*'); } catch (x) { } }
+  function pedirNotif(alvo) {
+    if (!('Notification' in window)) { responder(alvo); return; }
+    try { var p = Notification.requestPermission(function () { responder(alvo); }); if (p && p.then) p.then(function () { responder(alvo); }); } catch (x) { responder(alvo); }
+  }
+  function notificar(t, c) {
+    if (estado() !== 'granted') return;
+    var o = { body: c || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: 'comu-' + Date.now() };
+    if (reg && reg.showNotification) reg.showNotification(t || 'Comu', o); else try { new Notification(t || 'Comu', o); } catch (x) { }
+  }
   // convite para instalar (só no navegador, não dentro do app instalado)
   if (instalado || get('inst_fechou_' + ID)) return;
   var box = document.getElementById('inst'), ok = document.getElementById('instOk'), txt = document.getElementById('instTxt'), pedido = null;

@@ -38,6 +38,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#eef1f6
   var instalado = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   function endereco() {
     var q = [];
+    try { new URLSearchParams(location.search).forEach(function (v, k) { if (!/^(w|t|a)$/.test(k)) q.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)); }); } catch (e) { }
     if (ID === 'eventos' || ID === 'comu') q.push('w=1');
     if (ID === 'eventos' && get('eventos_token')) q.push('t=' + encodeURIComponent(get('eventos_token')));
     if (ID === 'comu' && get('comu_token')) q.push('t=' + encodeURIComponent(get('comu_token')));
